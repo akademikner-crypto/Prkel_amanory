@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Փրկենք Ամանորը 🎄 — Առաջնորդական Ակադեմիայի սաներից</title>
-<meta name="description" content="Առաջնորդական Ակադեմիայի սաները ՄԵՄ-ի մենթորներին նվիրում են ջերմություն՝ տեսանյութ և նամակ ապագային։">
+<meta name="description" content="Առաջնորդական Ակադեմիայի սաները ՄԵՄ համայնքին նվիրում են ջերմություն՝ տեսանյութ և նամակ ապագային։">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Armenian:wght@400;600;800&family=Noto+Serif+Armenian:wght@400;600&display=swap" rel="stylesheet">
@@ -108,10 +108,10 @@
 <main>
   <!-- 1. Բացող տեքստ -->
   <section class="hero">
-    <div class="badge">Առաջնորդական Ակադեմիայի 4-րդ սերնդի սաներից · ՄԵՄ-ի մենթորներին</div>
+    <div class="badge">Առաջնորդական Ակադեմիայի 4-րդ սերնդի սաներից · ՄԵՄ համայնքին</div>
     <h1>Փրկենք <span>Ամանորը</span> 🎄</h1>
-    <p class="lead">Սա մեր նվերն է ձեզ՝ ՄԵՄ-ի մենթորներիդ։ Այս տարի մենք՝ Առաջնորդական Ակադեմիայի 4-րդ սերնդի սաներս, որոշեցինք «փրկել Ամանորը»՝ ձեզ մի փոքր ուրախություն նվիրելով։</p>
-    <p class="lead">Դուք մեզ տվեցիք ժամանակ, գիտելիք և հավատ։ Մենք էլ ուզում ենք մի քիչ ջերմություն վերադարձնել։</p>
+    <p class="lead">Սա մեր նվերն է ձեզ՝ ՄԵՄ համայնքի անդամներիդ։ Այս տարի մենք՝ Առաջնորդական Ակադեմիայի 4-րդ սերնդի սաներս, որոշեցինք «փրկել Ամանորը»՝ ձեզ մի փոքր ուրախություն նվիրելով։</p>
+    <p class="lead">Դուք՝ ՄԵՄ համայնքը, մեզ տվեցիք ժամանակ, գիտելիք և հավատ։ Մենք էլ ուզում ենք մի քիչ ջերմություն վերադարձնել։</p>
     <p class="lead">Նայեք մեր տեսանյութը, իսկ հետո գրեք նամակ ձեր ապագային. այն կգա ձեզ մոտ <b>2027 թ. դեկտեմբերի 31-ին, ժամը 23:45-ին</b>։</p>
     <a class="btn" href="#video">Նայել տեսանյութը ↓</a>
   </section>
@@ -168,8 +168,8 @@
 <script>
 (function(){
   /* ============ ԿԱՐԳԱՎՈՐՈՒՄՆԵՐ ============ */
-  // Երբ վիդեոն պատրաստ լինի, այստեղ դնել YouTube-ի հղումը, օրինակ՝ "https://youtu.be/XXXXXXXXXXX"
-  var VIDEO_URL = "";
+  // Վիդեոյի հղումը (YouTube կամ Google Drive «հղումով հասանելի»), օրինակ՝ "https://youtu.be/XXXXXXXXXXX"
+  var VIDEO_URL = "https://drive.google.com/file/d/1muukz_lAQ5Bgty9ssxk_5UVETdu7sOuH/view?usp=sharing";
 
   // Activepieces-ի «ընդունում» հոսքի հղումը (/sync՝ որ էջը ստանա իրական պատասխան)
   var WEBHOOK_URL = "https://ap.mem.team/api/v1/webhooks/nb2rR4KLJuEWo4cA8PY4a/sync";
@@ -198,11 +198,17 @@
     return m ? m[1] : "";
   }
   var box = document.getElementById('videoBox');
+  function driveId(u) {
+    var m = String(u).match(/drive\.google\.com\/file\/d\/([A-Za-z0-9_-]+)/);
+    return m ? m[1] : "";
+  }
   var id = VIDEO_URL ? ytId(VIDEO_URL) : "";
-  if (id) {
+  var did = VIDEO_URL ? driveId(VIDEO_URL) : "";
+  if (id || did) {
     var fr = document.createElement('iframe');
-    fr.src = "https://www.youtube-nocookie.com/embed/" + id + "?rel=0";
-    fr.title = "Մեր նվերը մենթորներին";
+    fr.src = did ? "https://drive.google.com/file/d/" + did + "/preview"
+                 : "https://www.youtube-nocookie.com/embed/" + id + "?rel=0";
+    fr.title = "Մեր նվերը ՄԵՄ համայնքին";
     fr.allow = "accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen";
     fr.allowFullscreen = true;
     fr.loading = "lazy";
